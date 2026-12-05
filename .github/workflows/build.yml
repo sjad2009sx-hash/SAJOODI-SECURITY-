@@ -1,5 +1,5 @@
 
-name: Build SAJOODI SECURITY APK
+name: Build SAJOODI SECURITY
 
 on:
   workflow_dispatch:
@@ -9,10 +9,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-
     steps:
       - name: Get project
         uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 3 -name "buildozer.spec"
 
       - name: Install dependencies
         run: |
